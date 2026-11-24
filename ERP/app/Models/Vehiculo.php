@@ -3,10 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Vehiculo extends Model
 {
     protected $table = 'vehiculos';
 
     public $timestamps = false;
+
+    public function usuario() : BelongsTo {
+        return $this->belongsTo(Usuario::class , 'usuario_id');
+    }
 }
