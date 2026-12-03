@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
 
 #[Fillable(['email', 'password', 'rol'])]
 #[Hidden(['password', 'remember_token'])]
@@ -29,5 +31,10 @@ class Usuario extends Authenticatable implements MustVerifyEmail
     public function empresa(): BelongsTo
     {
     return $this->belongsTo(Empresa::class, 'empresa_id');
+    }
+
+    public function vehiculo(): HasOne
+    {
+        return $this->hasOne(Vehiculo::class, 'usuario_id');
     }
 }
