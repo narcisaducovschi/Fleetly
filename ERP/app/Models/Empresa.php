@@ -11,6 +11,11 @@ class Empresa extends Model
 
     public function vehiculos(): HasMany
     {
-    return $this->hasMany(Vehiculo::class, 'empresa_id');
+        return $this->hasMany(Vehiculo::class, 'empresa_id');
+    }
+
+    public function usuarios(): HasMany
+    {
+        return $this->hasMany(Usuario::class, 'empresa_id');
     }
 }
