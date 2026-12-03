@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Vehiculo extends Model
 {
@@ -18,6 +19,21 @@ class Vehiculo extends Model
     public function empresa(): BelongsTo
     {
         return $this->belongsTo(Empresa::class, 'empresa_id');
+    }
+
+    public function mantenimientos(): HasMany
+    {
+        return $this->hasMany(Mantenimiento::class, 'vehiculo_id');
+    }
+
+    public function repostajes(): HasMany
+    {
+        return $this->hasMany(Repostaje::class, 'vehiculo_id');
+    }
+
+    public function reportesDiarios(): HasMany
+    {
+        return $this->hasMany(ReporteDiario::class, 'vehiculo_id');
     }
 
     protected function casts(): array
