@@ -17,6 +17,13 @@ class Vehiculo extends Model
 
     public function empresa(): BelongsTo
     {
-    return $this->belongsTo(Empresa::class, 'empresa_id');
+        return $this->belongsTo(Empresa::class, 'empresa_id');
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'ruta' => 'array',
+        ];
     }
 }
