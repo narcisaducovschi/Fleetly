@@ -14,4 +14,9 @@ class Vehiculo extends Model
     public function usuario() : BelongsTo {
         return $this->belongsTo(Usuario::class , 'usuario_id');
     }
+
+    public function empresa(): BelongsTo
+    {
+    return $this->belongsTo(Empresa::class, 'empresa_id');
+    }
 }
