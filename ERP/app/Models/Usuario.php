@@ -10,6 +10,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 
 #[Fillable(['email', 'password', 'rol'])]
@@ -36,5 +37,10 @@ class Usuario extends Authenticatable implements MustVerifyEmail
     public function vehiculo(): HasOne
     {
         return $this->hasOne(Vehiculo::class, 'usuario_id');
+    }
+
+    public function fichajes(): HasMany
+    {
+        return $this->hasMany(Fichaje::class, 'usuario_id');
     }
 }
