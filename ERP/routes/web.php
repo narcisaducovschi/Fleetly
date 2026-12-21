@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\FichajeController;
 use App\Http\Controllers\Api\V1\RutaController;
+use App\Http\Controllers\Api\V1\UbicacionController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -24,11 +25,20 @@ Route::post('/api/v1/fichajes/salida', [FichajeController::class, 'salida'])
     ->name('api.v1.fichajes.salida');
 
 Route::middleware('auth')->prefix('api/v1')->name('api.v1.')->group(function () {
+    // Rutas
     Route::get('rutas', [RutaController::class, 'index'])->name('rutas.index');
     Route::get('rutas/{id}', [RutaController::class, 'show'])
         ->whereNumber('id')
         ->name('rutas.show');
+    // Ubicación
+    Route::get('ubicacion', [UbicacionController::class, 'show'])
+        ->name('ubicacion.show');
+
+    Route::put('ubicacion', [UbicacionController::class, 'update'])
+        ->name('ubicacion.update');
+
 });
+
 
 
 require __DIR__.'/settings.php';
